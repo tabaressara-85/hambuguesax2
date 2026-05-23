@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger House - Pide tu domicilio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #1a120b;
+    --card: #2d241f;
+    --border: #4a3b31;
+    --brand: #ff9500;
+  }
+  
+  body { background: var(--bg); color: #fff; font-family: system-ui, sans-serif; }
+  
+  .hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200') center/cover;
+    padding: 80px 0;
+  }
+  
+  .btn-brand { background: var(--brand); border: none; color: #fff; font-weight: 600; }
+  .btn-brand:hover { background: #e68600; color: #fff; }
+  
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  
+  .form-control, .form-select {
+    background: #3a2f28; border: 1px solid var(--border); color: #fff;
+  }
+  
+  .form-control:focus, .form-select:focus {
+    background: #3a2f28; border-color: var(--brand); color: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(255, 149, 0, 0.25);
+  }
+  
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  
+  .menu-card:hover { transform: translateY(-5px); }
+  
+  .menu-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .menu-card.selected {
+    border: 2px solid var(--brand);
+    box-shadow: 0 0 0 2px rgba(255, 149, 0, 0.3);
+  }
+  
+  iframe { border-radius: 12px; border: none; }
+  .pedido-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  
+  .delivery-option {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .delivery-option.selected {
+    border-color: var(--brand);
+    background: rgba(255, 149, 0, 0.1);
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <span class="navbar-brand fw-bold">🍔 Burger House</span>
+  </div>
+</nav>
+
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-3 fw-bold">Hamburguesas Artesanales</h1>
+    <p class="lead">Pide online y te llega caliente a tu casa</p>
+    <a href="#menu" class="btn btn-brand btn-lg mt-3">Ver Menú</a>
+  </div>
+</section>
+
+<!-- Menú con fotos -->
+<section class="py-5" id="menu">
+  <div class="container">
+    <h2 class="text-center mb-4">Nuestro Menú</h2>
+    <div class="row g-4" id="menu-items">
+      <!-- Se llena con JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Formulario de pedido -->
+<section class="py-5" id="pedido">
+  <div class="container">
+    <div class="row g-4">
+      
+      <div class="col-lg-7">
+        <div class="card p-4">
+          <h3 class="mb-3">Completa tu pedido</h3>
+          <form id="form-pedido">
+            
+            <div class="mb-3">
+              <label class="form-label">Producto seleccionado</label>
+              <input type="text" id="producto" class="form-control" readonly placeholder="Selecciona una hamburguesa del menú">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Tipo de entrega</label>
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="delivery-option selected" data-tipo="Domicilio">
+                    <strong>🚚 Domicilio</strong>
+                    <div class="small text-secondary">$5.000 envío</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="delivery-option" data-tipo="Recoger en tienda">
+                    <strong>🏪 Recoger</strong>
+                    <div class="small text-secondary">Sin costo</div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="tipo-entrega" value="Domicilio">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" id="nombre" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Celular</label>
+              <input type="tel" id="telefono" class="form-control" placeholder="3001234567" required>
+            </div>
+
+            <div class="mb-3" id="campo-direccion">
+              <label class="form-label">Dirección de entrega</label>
+              <input type="text" id="direccion" class="form-control" placeholder="Calle 50 #20-30">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Notas adicionales</label>
+              <textarea id="notas" class="form-control" rows="2" placeholder="Sin cebolla, punto de la carne, etc"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-brand w-100 btn-lg">Pedir por WhatsApp</button>
+          </form>
+        </div>
+
+        <div class="card p-3 mt-3">
+          <h5>Últimos pedidos</h5>
+          <div id="historial" class="small">
+            <p class="text-secondary mb-0">Aún no hay pedidos</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa -->
+      <div class="col-lg-5">
+        <div class="card p-3">
+          <h3 class="mb-3">Ubicación</h3>
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2!2d-75.568!3d6.244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428dfb80fad05%3A0x206f3e8e0f9f7b0!2sMedell%C3%ADn%2C%20Antioquia!5e0!3m2!1ses!2sco"
+            width="100%" height="350" loading="lazy" allowfullscreen>
+          </iframe>
+          <p class="mt-2 mb-0 text-secondary">Cra 70 #30-50, Laureles, Medellín</p>
+          <p class="text-secondary">Abierto: Lun-Dom 12:00pm - 11:00pm</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="text-center py-4 text-secondary">
+  © 2026 Burger House
+</footer>
+
+<script>
+const numeroWhatsApp = "573017503732"; // Cambia tu número
+
+const menu = [
+  {
+    nombre: "Clásica",
+    precio: "18.000",
+    desc: "Carne, lechuga, tomate, queso cheddar",
+    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"
+  },
+  {
+    nombre: "Bacon BBQ",
+    precio: "22.000",
+    desc: "Carne, bacon, salsa BBQ, cebolla crispy",
+    img: "https://images.unsplash.com/photo-1593246055046-5e4463c91791?w=400"
+  },
+  {
+    nombre: "Doble Cheese",
+    precio: "25.000",
+    desc: "Doble carne, doble queso cheddar fundido",
+    img: "https://images.unsplash.com/photo-1586190842361-ee1765bef533?w=400"
+  },
+  {
+    nombre: "Veggie",
+    precio: "20.000",
+    desc: "Hamburguesa de lentejas, aguacate, vegetales",
+    img: "https://images.unsplash.com/photo-1520072954797-48530da8f320?w=400"
+  }
+];
+
+// Cargar menú con fotos
+function cargarMenu() {
+  const contenedor = document.getElementById('menu-items');
+  contenedor.innerHTML = menu.map((item, i) => `
+    <div class="col-md-6 col-lg-3">
+      <div class="menu-card" onclick="seleccionarProducto(${i})">
+        <img src="${item.img}" alt="${item.nombre}">
+        <div class="p-3">
+          <h5>${item.nombre}</h5>
+          <p class="text-secondary small">${item.desc}</p>
+          <strong class="text-warning">$${item.precio}</strong>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function seleccionarProducto(i) {
+  document.querySelectorAll('.menu-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.menu-card')[i].classList.add('selected');
+  
+  const item = menu[i];
+  document.getElementById('producto').value = `${item.nombre} - $${item.precio}`;
+}
+
+// Selección de domicilio/recoger
+document.querySelectorAll('.delivery-option').forEach(option => {
+  option.addEventListener('click', function() {
+    document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+    
+    const tipo = this.dataset.tipo;
+    document.getElementById('tipo-entrega').value = tipo;
+    document.getElementById('campo-direccion').style.display = tipo === 'Domicilio' ? 'block' : 'none';
+  });
+});
+
+// Enviar pedido
+document.getElementById('form-pedido').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const producto = document.getElementById('producto').value;
+  if (!producto) {
+    alert('Selecciona una hamburguesa del menú');
+    return;
+  }
+  
+  const nombre = document.getElementById('nombre').value;
+  const telefono = document.getElementById('telefono').value;
+  const tipoEntrega = document.getElementById('tipo-entrega').value;
+  const direccion = document.getElementById('direccion').value;
+  const notas = document.getElementById('notas').value;
+  
+  const texto = `*Nuevo pedido Burger House*%0A%0A🍔 Producto: ${producto}%0A🚚 Entrega: ${tipoEntrega}%0A👤 Nombre: ${nombre}%0A📱 Celular: ${telefono}%0A📍 Dirección: ${direccion || 'Recoge en tienda'}%0A📝 Notas: ${notas || 'Ninguna'}}`;
+  
+  window.open(`https://wa.me/${numeroWhatsApp}?text=${texto}`, '_blank');
+  
+  // Guardar historial
+  const pedido = { nombre, telefono, producto, tipoEntrega, direccion, fecha: new Date().toLocaleString('es-CO') };
+  let historial = JSON.parse(localStorage.getItem('pedidosBurger') || '[]');
+  historial.unshift(pedido);
+  localStorage.setItem('pedidosBurger', JSON.stringify(historial.slice(0, 15)));
+  
+  mostrarHistorial();
+  this.reset();
+  document.getElementById('producto').value = '';
+  document.querySelectorAll('.menu-card').forEach(c => c.classList.remove('selected'));
+});
+
+function mostrarHistorial() {
+  const historial = JSON.parse(localStorage.getItem('pedidosBurger') || '[]');
+  const contenedor = document.getElementById('historial');
+  
+  if (historial.length === 0) {
+    contenedor.innerHTML = '<p class="text-secondary mb-0">Aún no hay pedidos</p>';
+    return;
+  }
+  
+  contenedor.innerHTML = historial.map(p => `
+    <div class="pedido-item">
+      <div class="d-flex justify-content-between">
+        <strong>${p.nombre}</strong>
+        <small class="text-secondary">${p.fecha}</small>
+      </div>
+      <div class="text-secondary">${p.producto}</div>
+      <div class="text-secondary small">${p.tipoEntrega} - ${p.direccion || 'Recoger'}</div>
+    </div>
+  `).join('');
+
+
+}

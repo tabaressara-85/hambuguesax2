@@ -1,0 +1,258 @@
+/* ===================
+   Variables y base
+   =================== */
+   
+:root {
+  --bg: #020201;
+  --card: #eca47f;
+  --border: #e7aa81;
+  --brand: #d88b4c;
+  --brand-hover: #f8b06c;
+  --text-secondary: #b8a898;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body { 
+  background: var(--bg); 
+  color: #fad092; 
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+/* ===================
+   Hero Section
+   =================== */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+              url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200') center/cover;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+/* ===================
+   Cards y Contenedores
+   =================== */
+.card { 
+  background: var(--card); 
+  border: 1px solid var(--border); 
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.menu-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.menu-card:hover { 
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(197, 164, 118, 0.2);
+}
+
+.menu-card.selected {
+  border: 2px solid var(--brand);
+  box-shadow: 0 0 0 2px rgba(228, 175, 101, 0.3);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.menu-card-content {
+  padding: 15px;
+}
+
+/* ===================
+   Botones
+   =================== */
+.btn-brand { 
+  background: var(--brand); 
+  border: none; 
+  color: #ffffffc9; 
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-brand:hover { 
+  background: var(--brand-hover); 
+  color: #ffffffbb; 
+}
+
+.btn-brand.w-100 {
+  width: 100%;
+}
+
+/* ===================
+   Formularios
+   =================== */
+.form-control, .form-select {
+  background: #df6f2f;
+  border: 1px solid var(--border);
+  color: #f5b469;
+  padding: 10px 15px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+  background: #ad6c43;
+  border-color: var(--brand);
+  color: #cf7e33;
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(236, 164, 62, 0.25);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+/* ===================
+   Opciones de Entrega
+   =================== */
+.delivery-option {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.delivery-option:hover {
+  border-color: var(--brand);
+}
+
+.delivery-option.selected {
+  border-color: var(--brand);
+  background: rgba(196, 117, 7, 0.1);
+}
+
+/* ===================
+   Historial de Pedidos
+   =================== */
+.pedido-item {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.pedido-item:last-child {
+  border-bottom: none;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-warning {
+  color: var(--brand);
+}
+
+/* ===================
+   Mapa y Footer
+   =================== */
+iframe { 
+  border-radius: 12px; 
+  border: none;
+  width: 100%;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+}
+
+/* ===================
+   Utilidades
+   =================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.col-lg-6 {
+  flex: 1 1 48%;
+}
+
+.col-md-4 {
+  flex: 1 1 30%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.py-5 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+/* ===================
+   Responsive
+   =================== */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .col-lg-6,
+  .col-md-4 {
+    flex: 1 1 100%;
+  }
+  
+  .hero {
+    padding: 50px 20px;
+  }
+}
+
